@@ -403,7 +403,7 @@ if __name__ == "__main__":
 
     # cache warmup
     print("Cache warmup!")
-    scene = args.output_path.split('/')[-1]
+    scene = os.path.basename(os.path.normpath(args.output_path))
     if args.ntc_path is None:
         args.ntc_path = os.path.join(args.output_path, f"{scene}_ntc_params_F_4.pth")
     if not os.path.exists(args.ntc_path):

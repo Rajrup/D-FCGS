@@ -54,7 +54,12 @@ def cache_warmup(scene = '', postfixs = ['F_4'], args = None):
 
     ntc_conf_paths=[f'./configs/cache/cache_{postfix}.json' for postfix in postfixs]
     pcd_path=f'{args.model_path}/point_cloud/iteration_{args.first_load_iteration}/point_cloud.ply'
-    save_paths=[f'./ntc/{scene}_ntc_params_{postfix}.pth' for postfix in postfixs]
+    if args is not None and getattr(args, 'ntc_path', None) and len(postfixs) == 1:
+        save_paths=[args.ntc_path]
+    else:
+        save_paths=[f'./ntc/{scene}_ntc_params_{postfix}.pth' for postfix in postfixs]
+    for sp in save_paths:
+        os.makedirs(os.path.dirname(os.path.abspath(sp)), exist_ok=True)
     ntcs=[]
     for ntc_conf_path in ntc_conf_paths:    
         with open(ntc_conf_path) as ntc_conf_file:
